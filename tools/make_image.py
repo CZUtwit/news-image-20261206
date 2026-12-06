@@ -125,7 +125,7 @@ NUMBERS = [
     ("10+", "2", "BLASTS AT REDKINO PLANT"),
     ("5", "3", "TANKERS IN IRGC CLAIM"),
     ("21:59", "4", "EISENKOT DEADLINE GMT"),
-    ("$44,362", "5", "BITCOIN AT 04:22 GMT"),
+    ("$43,935", "5", "BITCOIN AT 05:19 GMT"),
     ("23/5", "6", "NEW US TRADING HOURS"),
 ]
 
@@ -320,7 +320,7 @@ def sc_knesset(d, x, y, w, h):
 def sc_btc(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(24, 26, 36))
     pts = [("3 DEC $52,853", 52853), ("$45,500", 45500),
-           ("LOW $40,833", 40833), ("NOW $44,362", 44362)]
+           ("LOW $40,833", 40833), ("NOW $43,935", 43935)]
     lo, hi = 38000, 56000
     px0, px1 = x + 18, x + w - 18
     py0, py1 = y + 22, y + h - 12
@@ -604,11 +604,11 @@ SMALL_CARDS = [
     },
     {
         "num": "5", "place": "GLOBAL", "field": "CRYPTO",
-        "status": "CONFIRMED", "scene": sc_btc, "badge": "$44,362",
-        "headline": "Bitcoin steadies above $44,000 after the rout",
+        "status": "CONFIRMED", "scene": sc_btc, "badge": "$43,935",
+        "headline": "Bitcoin steadies near $44,000 after the rout",
         "body": ("Holding over Saturday's $40,833 low, the lowest since "
                  "Jan 2024. Five sessions: -24%."),
-        "source": "Finnhub 04:22 GMT; CoinDesk",
+        "source": "Finnhub 05:19 GMT; CoinDesk",
     },
     {
         "num": "6", "place": "US", "field": "MARKETS",
@@ -639,7 +639,7 @@ SMALL_CARDS = [
         "status": "DUE 17:00", "scene": sc_cfp, "badge": "12 TEAMS",
         "headline": "Selection Sunday: the last 12-team bracket",
         "body": ("Playoff field revealed 17:00 GMT. Indiana beat UCLA "
-                 "24-21 early Sunday GMT."),
+                 "31-21 early Sunday GMT."),
         "source": "ESPN; USA TODAY",
     },
     {
@@ -732,7 +732,7 @@ def small_card(d, x, y, w, h, card):
 ALSO = [
     ("14", "OFFICIAL", "Ukraine hourly blackouts in force nationwide [Ukrenergo]"),
     ("15", "DUE", "F2 decider 09:15 GMT: Dunne leads Tsolov by 3 pts [FIA]"),
-    ("16", "CONFIRMED", "Indiana 24-21 UCLA: Big Ten title, early Sun GMT [USA TODAY]"),
+    ("16", "CONFIRMED", "Indiana 31-21 UCLA: Big Ten title, early Sun GMT [USA TODAY]"),
     ("17", "DUE", "NFL Sunday from 18:00 GMT; Texans at Steelers 01:20 Mon [NBC]"),
     ("18", "OFFICIAL", "M4.8 quake S of Kermadec Islands 00:22 GMT [USGS]"),
     ("19", "OFFICIAL", "M4.7 quake in Peru 02:22 GMT [USGS]"),
@@ -896,7 +896,7 @@ def how_sure(d, y0):
            fill=(190, 198, 214))
     d.text((18, y0 + 20),
            "Sources named on every card. Times GMT. Edition closed "
-           "04:40 GMT, 6 Dec 2026.",
+           "05:25 GMT, 6 Dec 2026.",
            font=font(SANS, 8), fill=(150, 160, 182))
 
 
