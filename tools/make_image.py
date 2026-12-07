@@ -1,9 +1,11 @@
 #!/usr/bin/env python3
 """Draw the 1024x1024 frontpage for make.fun news-image-20261206.
 
-Sunday 6 December 2026: 37 dated stories (13 pictured main cards + 24 ALSO
-items), a numbers band with cross-references, a GMT timeline, a world map
-with numbered pins, a three-class DATE CHECK audit and a HOW SURE legend.
+Sunday 6 December 2026, final edition closed 23:59 GMT: 42 dated stories
+(13 pictured main cards + 29 ALSO items), a numbers band with
+cross-references, a GMT timeline, a world map with numbered pins, a
+three-class DATE CHECK audit and a four-tier HOW SURE legend. Every DUE
+item from the 05:25 GMT first edition is replaced by its actual result.
 Fully deterministic: fixed layout, fixed text, no randomness, no network.
 Two runs produce byte-identical output.
 """
@@ -100,7 +102,7 @@ def masthead(d):
     d.text((18, 9), "THE WORLD IN ONE DAY", font=f_small, fill=WHITE)
     d.text((18, 26), "EVERY STORY DATED AND SOURCED", font=font(SANS, 9.5),
            fill=(170, 180, 205))
-    right_lines = ["37 stories", "6 CONTINENTS - 13 PICTURED",
+    right_lines = ["42 stories", "6 CONTINENTS - 13 PICTURED",
                    "ALL DATED 6 DEC - TIMES GMT"]
     ry = 8
     for i, ln in enumerate(right_lines):
@@ -112,21 +114,21 @@ def masthead(d):
     date = "Sunday 6 December 2026"
     d.text(((W - tw(d, date, f_date)) / 2, 34), date, font=f_date, fill=WHITE)
     f_sub = font(SERIF_I, 15)
-    sub = ("Gambia counts marbles - Ukraine hits missile-fuel plant - "
-           "Hormuz tanker claim")
+    sub = ("Barrow wins third term - Verstappen's last-lap win - "
+           "Eisenkot forms a government")
     d.text(((W - tw(d, sub, f_sub)) / 2, 88), sub, font=f_sub, fill=GOLD)
-    sub2 = "Eisenkot's midnight deadline - Wall Street goes 23/5 tonight"
+    sub2 = "Trump beats Wu 10-6 - Bitcoin rebounds - Hormuz claim still unverified"
     d.text(((W - tw(d, sub2, f_sub)) / 2, 105), sub2, font=font(SERIF_I, 12.5),
            fill=(220, 200, 170))
 
 
 NUMBERS = [
-    ("49.04%", "1", "BARROW SHARE, 18.87% IN"),
-    ("10+", "2", "BLASTS AT REDKINO PLANT"),
+    ("39.25%", "1", "BARROW FINAL SHARE"),
+    ("127", "2", "RUSSIAN DRONES OVERNIGHT"),
     ("5", "3", "TANKERS IN IRGC CLAIM"),
-    ("21:59", "4", "EISENKOT DEADLINE GMT"),
-    ("$43,935", "5", "BITCOIN AT 05:19 GMT"),
-    ("23/5", "6", "NEW US TRADING HOURS"),
+    ("47", "4", "EISENKOT SEATS OF 120"),
+    ("$47,201", "5", "BITCOIN SUNDAY CLOSE"),
+    ("10-6", "10", "TRUMP BEATS WU, UK FINAL"),
 ]
 
 
@@ -150,16 +152,16 @@ def numbers_band(d, y0=120):
 
 
 TIMELINE = [
-    ("00:22", "M4.8 quake"),
     ("00:41", "Redkino hit"),
-    ("03:00", "Gambia count"),
+    ("06:03", "M5.6 Java"),
     ("09:15", "F2 decider"),
-    ("13:00", "F1 + snooker"),
-    ("14:00", "Two derbies"),
+    ("12:21", "M5.6 PNG"),
+    ("13:00", "F1 Abu Dhabi"),
+    ("14:00", "Tyne-Wear"),
     ("16:30", "N. London"),
     ("17:00", "CFP bracket"),
-    ("21:59", "Eisenkot"),
-    ("23:00", "Oil watch"),
+    ("19:13", "Gambia result"),
+    ("21:59", "Trump + Eisenkot"),
 ]
 
 
@@ -209,8 +211,8 @@ def sc_gambia(d, x, y, w, h):
     # percentage bars on the right
     bx = x + w * 0.62
     bw = w * 0.22
-    rows = [("BARROW", 49.04, (30, 120, 70)), ("DARBOE", 29.81, (200, 60, 50)),
-            ("BENSOUDA", 15.06, (240, 170, 30))]
+    rows = [("BARROW", 39.25, (30, 120, 70)), ("DARBOE", 34.50, (200, 60, 50)),
+            ("BENSOUDA", 13.5, (240, 170, 30))]
     f = font(SANSB, 8)
     by = y + 4
     for name, pct, col in rows:
@@ -219,7 +221,7 @@ def sc_gambia(d, x, y, w, h):
         d.rectangle([bx, by + 10, bx + bw * pct / 60.0, by + 17], fill=col)
         d.text((bx + bw + 3, by + 9), f"{pct:.1f}%", font=f, fill=INK)
         by += 20
-    d.text((bx, by + 1), "18.87% IN", font=font(SANSB, 8.5), fill=DRED)
+    d.text((bx, by + 1), "53/53 - TURNOUT 68.8%", font=font(SANSB, 8.5), fill=DRED)
 
 
 def sc_redkino(d, x, y, w, h):
@@ -300,9 +302,9 @@ def sc_knesset(d, x, y, w, h):
     bx = x + 8
     bw = w - 16
     scale = 70.0
-    # stacked seat bar: 48 + 7 + 8 against the 61 line
+    # stacked seat bar: 47 signed + 7 UTJ + 8 Ra'am against the 61 line
     by = y + 15
-    segs = [("48", 48, NAVY), ("7", 7, (120, 90, 160)), ("8", 8, (40, 140, 90))]
+    segs = [("47", 47, NAVY), ("7", 7, (120, 90, 160)), ("8", 8, (40, 140, 90))]
     cx = bx
     for lab, seats, col in segs:
         sw_ = bw * seats / scale
@@ -313,14 +315,14 @@ def sc_knesset(d, x, y, w, h):
     lx = bx + bw * 61 / scale
     d.line([lx, by - 6, lx, by + 22], fill=RED, width=2)
     d.text((lx - 8, by - 14), "61", font=font(SANSB, 9), fill=RED)
-    d.text((x + 56, by + 20), "BLOC 48 - UTJ 7 - RA'AM 8", font=f, fill=INK)
-    d.text((x + 56, by + 30), "EITHER ALLY: STILL SHORT", font=f, fill=GREY)
+    d.text((x + 56, by + 20), "SIGNED 47 - UTJ 7 - RA'AM 8", font=f, fill=INK)
+    d.text((x + 56, by + 30), "VOTE IN 7 DAYS: SIMPLE MAJ.", font=f, fill=GREY)
 
 
 def sc_btc(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(24, 26, 36))
     pts = [("3 DEC $52,853", 52853), ("$45,500", 45500),
-           ("LOW $40,833", 40833), ("NOW $43,935", 43935)]
+           ("LOW $40,833", 40833), ("CLOSE $47,201", 47201)]
     lo, hi = 38000, 56000
     px0, px1 = x + 18, x + w - 18
     py0, py1 = y + 22, y + h - 12
@@ -393,8 +395,8 @@ def sc_f1(d, x, y, w, h):
             d.rectangle([fx + 1 + c_ * 6, fy + r_ * 6, fx + 7 + c_ * 6,
                          fy + 6 + r_ * 6], fill=col, outline=(150, 150, 150))
     f = font(SANSB, 8.5)
-    d.text((x + 8, y + 5), "POLE HADJAR 1:23.956", font=f, fill=(90, 40, 20))
-    d.text((x + 8, y + 17), "3RD: 282 - 275 - 274", font=f, fill=(90, 40, 20))
+    d.text((x + 8, y + 5), "VERSTAPPEN WINS, LAP 57 PASS", font=f, fill=(90, 40, 20))
+    d.text((x + 8, y + 17), "PIASTRI +1.672 - ANT 3RD", font=f, fill=(90, 40, 20))
 
 
 def sc_derby(d, x, y, w, h):
@@ -418,15 +420,15 @@ def sc_derby(d, x, y, w, h):
     d.ellipse([bx - 9, by - 9, bx + 9, by + 9], fill=WHITE, outline=INK)
     d.ellipse([bx - 3, by - 3, bx + 3, by + 3], fill=INK)
     f = font(SANSB, 8.5)
-    d.text((x + 8, y + 3), "14:00 NEWCASTLE v SUNDERLAND", font=f, fill=NAVY)
-    d.text((x + 8, y + 13), "16:30 TOTTENHAM v ARSENAL", font=f, fill=NAVY)
+    d.text((x + 8, y + 3), "NEWCASTLE 0-1 SUNDERLAND", font=f, fill=NAVY)
+    d.text((x + 8, y + 13), "TOTTENHAM 1-1 ARSENAL", font=f, fill=NAVY)
 
 
 def sc_cfp(d, x, y, w, h):
     d.rectangle([x, y, x + w, y + h], fill=(240, 242, 236))
     f = font(SANSB, 8.5)
-    # Saturday's champions with ticks, then the 12-team field box
-    champs = ["GEORGIA", "UTAH", "INDIANA", "WAKE FOREST"]
+    # Top-four seeds with byes, then the 12-team field box
+    champs = ["1 GEORGIA", "2 UTAH", "3 NOTRE DAME", "4 WAKE FOREST"]
     cy = y + 5
     for nm in champs:
         d.text((x + 8, cy), nm, font=f, fill=NAVY)
@@ -441,7 +443,7 @@ def sc_cfp(d, x, y, w, h):
            font=font(SERIF, 22), fill=RED)
     d.text((bx + w * 0.18 - tw(d, "TEAM FIELD", f) / 2, y + 29), "TEAM FIELD",
            font=f, fill=INK)
-    d.text((bx + w * 0.18 - tw(d, "17:00 GMT", f) / 2, y + 39), "17:00 GMT",
+    d.text((bx + w * 0.18 - tw(d, "INDIANA 9TH", f) / 2, y + 39), "INDIANA 9TH",
            font=f, fill=RED)
 
 
@@ -496,7 +498,7 @@ def sc_gaza(d, x, y, w, h):
         ry = y + 20 + (i // 13) * 14 + (i % 3) * 4
         d.line([rx, ry, rx - 3, ry + 9], fill=(200, 220, 240), width=2)
     f = font(SANSB, 8.5)
-    lab = "103,630 TENTS HIT SINCE 7 NOV"
+    lab = "GAZA CITY - SABIH KILLED, 6 DEAD"
     d.rectangle([x + 4, y + 3, x + tw(d, lab, f) + 12, y + 16],
                 fill=(70, 78, 95))
     d.text((x + 8, y + 5), lab, font=f, fill=WHITE)
@@ -564,115 +566,113 @@ def sc_australia(d, x, y, w, h):
 BIG_CARDS = [
     {
         "num": "1", "place": "GAMBIA", "field": "ELECTION",
-        "status": "REPORTED", "scene": sc_gambia, "badge": "49.04%",
-        "headline": "Barrow stretches lead as marble count rolls on",
-        "body": ("18.87% reported by 03:00 GMT: Barrow 49.04%, Darboe "
-                 "29.81%, Bensouda 15.06%. Official declaration due tonight."),
-        "source": "Alkamba Times count; IEC",
-        "why": "Single round, no runoff: the final leader takes the presidency.",
+        "status": "OFFICIAL", "scene": sc_gambia, "badge": "39.25%",
+        "headline": "Barrow wins third term as IEC declares result",
+        "body": ("All 53 constituencies in: Barrow 309,774 votes (39.25%), "
+                 "Darboe 34.50%, Bensouda over 13%. Turnout 68.8%."),
+        "source": "IEC via Reuters, Sun; QTV declaration",
+        "why": "Single round, no runoff: under four votes in ten was enough to keep power.",
     },
     {
         "num": "2", "place": "RUSSIA-UKRAINE", "field": "WAR",
-        "status": "REPORTED", "scene": sc_redkino, "badge": "10+ BLASTS",
-        "headline": "Ukraine hits missile-fuel plant north of Moscow",
-        "body": ("10+ explosions at the sanctioned Redkino plant, 130 km "
-                 "from Moscow. It makes Kh-101 missile fuel parts; hit "
-                 "before on 9 Oct."),
-        "source": "Kyiv Independent, 00:41 GMT",
-        "why": "Hitting fuel production targets the missiles fired at Ukrainian cities.",
+        "status": "REPORTED", "scene": sc_redkino, "badge": "127 DRONES",
+        "headline": "Ukraine hits missile-fuel plant; 127 drones overnight",
+        "body": ("10+ blasts at Redkino, 130 km N of Moscow, maker of Kh-101 "
+                 "fuel parts. Russia fired 127 drones; 13 killed, 62 hurt."),
+        "source": "Kyiv Independent 00:41 GMT; Ukraine AF",
+        "why": "Both sides target the other's war machine: fuel plants and city power.",
     },
     {
         "num": "3", "place": "MIDDLE EAST", "field": "ENERGY WAR",
         "status": "CLAIM", "scene": sc_hormuz, "badge": "5 TANKERS",
-        "headline": "Iran says five tankers burned east of Hormuz",
-        "body": ("IRGC claim: five tankers exploded during Saturday-evening "
-                 "transfers, GPS off. No names or cause given; AP could "
-                 "not verify."),
-        "source": "IRGC via IANS; UKMTO",
-        "why": "A fifth of world oil passes Hormuz; unverified claims move oil prices.",
+        "headline": "Five-tanker claim unverified; US disables Fogas",
+        "body": ("IRGC: five tankers burned Sat evening, GPS off, no names. "
+                 "Sun: Iran says one hit a mine; CENTCOM disabled Fogas."),
+        "source": "IRGC; CENTCOM; UKMTO",
+        "why": "A fifth of world oil passes Hormuz; claims alone can move oil prices.",
     },
 ]
 
 SMALL_CARDS = [
     {
         "num": "4", "place": "ISRAEL", "field": "POLITICS",
-        "status": "DUE 21:59", "scene": sc_knesset, "badge": "48/61",
-        "headline": "Eisenkot's midnight deadline: 48 seats, needs 61",
-        "body": ("Mandate expires 21:59 GMT. He plans to tell President "
-                 "Herzog today he has a government."),
-        "source": "Reuters; Israeli media",
+        "status": "CONFIRMED", "scene": sc_knesset, "badge": "47/61",
+        "headline": "Eisenkot tells Herzog: I have a government",
+        "body": ("Notified Sun before midnight: 47 signed seats, vote "
+                 "within 7 days. Netanyahu stays caretaker for now."),
+        "source": "AP; Reuters; CNN, 6 Dec",
     },
     {
         "num": "5", "place": "GLOBAL", "field": "CRYPTO",
-        "status": "CONFIRMED", "scene": sc_btc, "badge": "$43,935",
-        "headline": "Bitcoin steadies near $44,000 after the rout",
-        "body": ("Holding over Saturday's $40,833 low, the lowest since "
-                 "Jan 2024. Five sessions: -24%."),
-        "source": "Finnhub 05:19 GMT; CoinDesk",
+        "status": "CONFIRMED", "scene": sc_btc, "badge": "$47,201",
+        "headline": "Bitcoin rebounds 9.6% Sunday to $47,201 close",
+        "body": ("From Sat's $40,833 low, lowest since Jan 2024. Week "
+                 "still about -22% despite Sunday's bounce."),
+        "source": "Finnhub daily candle, 6 Dec UTC",
     },
     {
         "num": "6", "place": "US", "field": "MARKETS",
         "status": "OFFICIAL", "scene": sc_clock, "badge": "23/5",
-        "headline": "Wall Street goes 23/5 tonight",
-        "body": ("Nasdaq, NYSE Arca, Cboe EDGX, MEMX, 24X: 23-hour "
-                 "trading from 21:00 ET tonight."),
-        "source": "Nasdaq Trader Alert; Bloomberg",
+        "headline": "Wall Street goes 23/5 from tonight ET",
+        "body": ("Nasdaq, NYSE Arca, Cboe EDGX, MEMX, 24X open 21:00 ET "
+                 "Sun (02:00 GMT Mon): 23-hour trading begins."),
+        "source": "Nasdaq Trader Alert 2026-77; WSJ",
     },
     {
         "num": "7", "place": "UAE", "field": "MOTORSPORT",
-        "status": "DUE 13:00", "scene": sc_f1, "badge": "1:23.956",
-        "headline": "F1 finale: Hadjar on pole, third place on the line",
-        "body": ("Abu Dhabi 13:00 GMT. Antonelli is already champion; "
-                 "Russell, Hamilton, Norris fight for third."),
-        "source": "FIA",
+        "status": "CONFIRMED", "scene": sc_f1, "badge": "VER WINS",
+        "headline": "Verstappen passes Piastri on penultimate lap",
+        "body": ("Abu Dhabi: Verstappen 1st, Piastri +1.672, Antonelli "
+                 "3rd. Russell 3rd overall; Hadjar pole to 8th."),
+        "source": "Formula1.com; FIA Doc 63, 6 Dec",
     },
     {
         "num": "8", "place": "UK", "field": "FOOTBALL",
-        "status": "DUE 14:00", "scene": sc_derby, "badge": "2 DERBIES",
-        "headline": "Derby Sunday: Tyne-Wear, then North London",
-        "body": ("Newcastle v Sunderland 14:00 GMT; Tottenham v leaders "
-                 "Arsenal 16:30 GMT."),
-        "source": "Premier League; talkSPORT",
+        "status": "CONFIRMED", "scene": sc_derby, "badge": "1-0 + 1-1",
+        "headline": "Sunderland stun Newcastle; Gabriel saves Arsenal",
+        "body": ("Hume penalty: Newcastle 0-1 Sunderland. Kudus overhead, "
+                 "Gabriel 74': Tottenham 1-1 Arsenal."),
+        "source": "Premier League; Reuters, 6 Dec",
     },
     {
         "num": "9", "place": "US", "field": "COLLEGE FB",
-        "status": "DUE 17:00", "scene": sc_cfp, "badge": "12 TEAMS",
-        "headline": "Selection Sunday: the last 12-team bracket",
-        "body": ("Playoff field revealed 17:00 GMT. Indiana beat UCLA "
-                 "31-21 early Sunday GMT."),
-        "source": "ESPN; USA TODAY",
+        "status": "OFFICIAL", "scene": sc_cfp, "badge": "12 TEAMS",
+        "headline": "CFP bracket set: Georgia 1, Indiana 9th on road",
+        "body": ("Byes: Georgia, Utah, Notre Dame, Wake Forest. USC and "
+                 "Alabama out; Boise State takes 12th seed."),
+        "source": "CFP committee via NBC; USA TODAY",
     },
     {
         "num": "10", "place": "UK", "field": "SNOOKER",
-        "status": "DUE 13:00", "scene": sc_snooker, "badge": "GBP 312,500",
-        "headline": "Trump v Wu: UK final at the Barbican",
-        "body": ("Best of 19 from 13:00 GMT. Wu is new world No.1; "
-                 "Trump seeks a first title this season."),
-        "source": "WST",
+        "status": "CONFIRMED", "scene": sc_snooker, "badge": "10-6",
+        "headline": "Trump beats Wu 10-6 for third UK title",
+        "body": ("York Barbican, ended 21:59 GMT. Trump takes GBP 312,500; "
+                 "Wu, beaten finalist, is new world No.1 Mon."),
+        "source": "WST; TNT Sports, 6 Dec",
     },
     {
-        "num": "11", "place": "GAZA", "field": "HUMANITARIAN",
-        "status": "REPORTED", "scene": sc_gaza, "badge": "103,630",
-        "headline": "Gaza braces as more rain closes in",
-        "body": ("Three storm waves since 7 Nov hit 103,630 tents; "
-                 "220,000+ affected. Five more days of rain due."),
-        "source": "Gaza media office; TRT",
+        "num": "11", "place": "GAZA", "field": "GAZA WAR",
+        "status": "CONFIRMED", "scene": sc_gaza, "badge": "6 DEAD",
+        "headline": "Israel kills Hamas chief Sabih; Hamas confirms",
+        "body": ("Pre-dawn Gaza City strike killed Nafez Sabih and 3 "
+                 "commanders; 6 dead incl. 2 children, 12 hurt."),
+        "source": "IDF/Shin Bet; Hamas; Gaza Health Min.",
     },
     {
         "num": "12", "place": "LEBANON", "field": "PROTEST",
         "status": "REPORTED", "scene": sc_lebanon, "badge": "DAY 6",
-        "headline": "Sixth day of protests over explosives case",
-        "body": ("Hezbollah supporters rally on after Saturday clashes. "
-                 "80+ security staff hurt since Tuesday."),
-        "source": "NNA; Al Jazeera",
+        "headline": "Day 6: airport road blocked, Aoun urges calm",
+        "body": ("Hezbollah supporters block Beirut airport routes over "
+                 "explosives case. 80+ security staff hurt since Tue."),
+        "source": "Reuters; NNA; Al Jazeera, 6 Dec",
     },
     {
         "num": "13", "place": "AUSTRALIA", "field": "WEATHER",
-        "status": "OFFICIAL", "scene": sc_australia, "badge": "39C MON",
-        "headline": "Sydney wind warning as Perth heat builds",
-        "body": ("Damaging-wind warning for Sydney this afternoon; "
-                 "Perth 33C today, 39C Monday."),
-        "source": "BoM",
+        "status": "OFFICIAL", "scene": sc_australia, "badge": "63 KM/H",
+        "headline": "Sydney gusts 63 km/h as Perth heat builds",
+        "body": ("Damaging-wind warning for Sydney Sun afternoon; Perth "
+                 "33C Sun, 39C forecast Mon. Darwin heatwave too."),
+        "source": "BoM, 6 Dec",
     },
 ]
 
@@ -730,51 +730,56 @@ def small_card(d, x, y, w, h, card):
 
 
 ALSO = [
-    ("14", "OFFICIAL", "Ukraine hourly blackouts in force nationwide [Ukrenergo]"),
-    ("15", "DUE", "F2 decider 09:15 GMT: Dunne leads Tsolov by 3 pts [FIA]"),
+    ("14", "CONFIRMED", "F2: Dunne champion, Tsolov out lap 1; Ugochukwu wins [FIA]"),
+    ("15", "REPORTED", "Nigeria Plateau toll Sun: Amnesty 72, local count 80 [AP]"),
     ("16", "CONFIRMED", "Indiana 31-21 UCLA: Big Ten title, early Sun GMT [USA TODAY]"),
-    ("17", "DUE", "NFL Sunday from 18:00 GMT; Texans at Steelers 01:20 Mon [NBC]"),
-    ("18", "OFFICIAL", "M4.8 quake S of Kermadec Islands 00:22 GMT [USGS]"),
-    ("19", "OFFICIAL", "M4.7 quake in Peru 02:22 GMT [USGS]"),
-    ("20", "OFFICIAL", "M4.6 quake off Japan 01:22 GMT [USGS]"),
-    ("21", "OFFICIAL", "Darwin heatwave warning; Sydney gusts 63 km/h [BoM]"),
-    ("22", "DUE", "UP voter-list camps Sun 10:00-16:00 IST [ECI]"),
-    ("23", "CONFIRMED", "Police chiefs' conference ends in Tirupati [PIB]"),
-    ("24", "DUE", "Saudi bourse 07:00 GMT; oil futures 23:00 GMT [Tadawul]"),
-    ("25", "CONFIRMED", "Spain overseas-vote count to Mon; Congress 23 Dec [El Pais]"),
-    ("26", "DUE", "Gambia IEC to declare official result Sunday [IEC]"),
-    ("27", "DUE", "Red Bull, McLaren level for 3rd in constructors [FIA]"),
-    ("28", "CONFIRMED", "Wu Yize starts UK final as new world No.1 [WST]"),
-    ("29", "DUE", "Everton v Fulham 14:00 GMT completes Sunday trio [PL]"),
-    ("30", "CONFIRMED", "Bitcoin market cap $1.02T after 24% weekly fall [Finnhub]"),
-    ("31", "CONFIRMED", "Brokers offer overnight trading from tonight [Bloomberg]"),
-    ("32", "REPORTED", "Boy, 5, drowned N of Khan Younis in storm [Al Jazeera]"),
-    ("33", "DUE", "Newcastle seek first derby win in 15 years [talkSPORT]"),
-    ("34", "DUE", "F2 grid: Slater pole, Dunne 3rd, Tsolov 7th [FIA]"),
-    ("35", "CONFIRMED", "First four IEC constituencies: Barrow 38.1% [IEC]"),
-    ("36", "CONFIRMED", "Fujairah: two projectile hits since Friday [UKMTO]"),
-    ("37", "DUE", "UTJ rabbis' draft-deal decision awaited Sunday [Israeli media]"),
+    ("17", "OFFICIAL", "Ukraine-IMF staff deal Sun on $1.6bn tranche [IMF]"),
+    ("18", "OFFICIAL", "M5.6 quake E Java 06:03 GMT, 589 km deep [USGS]"),
+    ("19", "OFFICIAL", "M5.6 D'Entrecasteaux Is. 12:21 GMT, green alert [USGS]"),
+    ("20", "OFFICIAL", "M5.3 W of Kupang, Indonesia 17:33 GMT [USGS]"),
+    ("21", "CONFIRMED", "CENTCOM Sun: F-16 loss Fri was friendly fire [CENTCOM]"),
+    ("22", "CONFIRMED", "Everton 2-2 Fulham: twice led, twice pegged back [PL]"),
+    ("23", "CONFIRMED", "NFL early finals: Lions 20-12, Bears 27-9, 49ers 33-23 [ESPN]"),
+    ("24", "CONFIRMED", "Red Bull 485 beat McLaren 484 for 3rd, provisional [FIA]"),
+    ("25", "CONFIRMED", "Norris 5-sec penalty drops him 5th; McLaren may appeal [FIA]"),
+    ("26", "REPORTED", "Gaza tents: 103,630 hit since 7 Nov, rain due [Gaza media]"),
+    ("27", "CONFIRMED", "Wu breaks 121 in comeback 8-3 to 8-6, still loses [WST]"),
+    ("28", "CONFIRMED", "Sunderland: 3rd straight Tyne-Wear win, Hume pen [Reuters]"),
+    ("29", "CONFIRMED", "Arsenal: 4th straight draw, still 4 pts clear [Reuters]"),
+    ("30", "CONFIRMED", "CFP snubs: USC first out, Alabama next [CFP]"),
+    ("31", "OFFICIAL", "Ukraine hourly blackouts in force nationwide [Ukrenergo]"),
+    ("32", "REPORTED", "Zaporizhzhia tree strike Sat wounds 5, incl. toddler [Kyiv Ind.]"),
+    ("33", "CONFIRMED", "Sabih funeral Sun in Gaza City; 3 commanders also dead [Hamas]"),
+    ("34", "OFFICIAL", "UP voter-list camps Sun 10:00-16:00 IST [ECI]"),
+    ("35", "CONFIRMED", "Police chiefs' conference ends in Tirupati [PIB]"),
+    ("36", "CONFIRMED", "Spain overseas-vote count to Mon; Congress 23 Dec [El Pais]"),
+    ("37", "CONFIRMED", "Fujairah: two projectile hits since Friday [UKMTO]"),
+    ("38", "REPORTED", "Boy, 5, drowned N of Khan Younis in storm [Al Jazeera]"),
+    ("39", "OFFICIAL", "Darwin heatwave warning; Sydney gusts 63 km/h [BoM]"),
+    ("40", "CONFIRMED", "Hadjar pole to 8th ends 11-year Abu Dhabi streak [F1]"),
+    ("41", "CONFIRMED", "Eisenkot down 48 to 47 after ally defects [AP]"),
+    ("42", "CONFIRMED", "Oil futures open 23:00 GMT Sun under Hormuz watch [CME]"),
 ]
 
 
 def also_block(d, x, y, w):
-    d.text((x, y), "ALSO TODAY - 24 MORE DATED STORIES",
+    d.text((x, y), "ALSO TODAY - 29 MORE DATED STORIES",
            font=font(SANSB, 11), fill=NAVY)
     d.line([x, y + 16, x + w, y + 16], fill=RED, width=2)
-    f = font(SANS, 8.5)
-    f_num = font(SANSB, 8.5)
+    f = font(SANS, 8)
+    f_num = font(SANSB, 8)
     col_w = (w - 12) / 2
-    cols = [ALSO[:12], ALSO[12:]]
+    cols = [ALSO[:15], ALSO[15:]]
     for ci, col in enumerate(cols):
         cx = x + ci * (col_w + 12)
-        cy = y + 22
+        cy = y + 21
         for num, tier, text in col:
             d.rectangle([cx, cy + 1, cx + 7, cy + 8],
                         fill=TIER_COLORS[tier])
             d.text((cx + 10, cy), num, font=f_num, fill=DRED)
-            cy = draw_wrap(d, cx + 27, cy, text, f, INK, col_w - 27, 10.5,
+            cy = draw_wrap(d, cx + 27, cy, text, f, INK, col_w - 27, 9.5,
                            max_lines=2)
-            cy += 3.5
+            cy += 2.2
     return cy
 
 
@@ -847,15 +852,15 @@ def world_map(d, x, y, w, h):
 
 DATE_CHECK = [
     ("EARLIER - NOT TODAY:",
-     "Hasan execution Sat 19:17 - F-16 Fri - Reko Diq ended Sat - "
-     "Fujian fire Fri - US jobs -6,000 Fri - India 6.00% Fri - "
-     "Qassim Baja Sat"),
+     "F-16 downed Fri, friendly-fire finding Sun - Hadjar pole Sat, "
+     "race Sun - Gambia voting Sat, result Sun - Nigeria attacks "
+     "Thu-Sat, toll raised Sun - Hasan execution Sat"),
     ("CARRIED OVER - TODAY'S NEW FACT:",
-     "Hormuz blasts Sat evening, claim Sun - Gaza toll Sat, rain due "
-     "Sun - Lebanon day 6 Sun - Ukraine blackouts in force Sun"),
+     "Hormuz blasts Sat evening, mine claim Sun - Lebanon day 6 Sun - "
+     "Gaza tents toll to Sun rain - Ukraine blackouts in force Sun"),
     ("NOT YET:",
-     "OneWeb launch Mon 07:50 PT - Gambia declaration tonight - "
-     "Knesset vote next week - Spain investiture Jan - CFP 18-19 Dec"),
+     "Knesset confidence vote in 7 days - CFP 18-19 Dec - Wu No.1 Mon - "
+     "23/5 night session 02:00 GMT Mon - McLaren appeal - Perth 39C Mon"),
 ]
 
 
@@ -880,7 +885,6 @@ def how_sure(d, y0):
         ("CONFIRMED", "two+ sources"),
         ("REPORTED", "one credible source"),
         ("CLAIM", "asserted, unverified"),
-        ("DUE", "scheduled today, GMT"),
     ]
     x = 100
     f = font(SANS, 8.5)
@@ -895,8 +899,8 @@ def how_sure(d, y0):
     d.text((W - 18 - tw(d, note, f), y0 + 5), note, font=f,
            fill=(190, 198, 214))
     d.text((18, y0 + 20),
-           "Sources named on every card. Times GMT. Edition closed "
-           "05:25 GMT, 6 Dec 2026.",
+           "Sources named on every card. Times GMT. Final edition closed "
+           "23:59 GMT, 6 Dec 2026. No DUE items remain.",
            font=font(SANS, 8), fill=(150, 160, 182))
 
 
